@@ -20,6 +20,9 @@ const Privacy = () => (
         <li>Purpose: content improvement and lead generation</li>
         <li>Retention: analytics data retained according to platform defaults</li>
       </ul>
+      <p>
+        The interview video on the Press page is hosted on YouTube. Nothing is loaded from YouTube until you press play; the player then loads from youtube-nocookie.com, YouTube&apos;s privacy-enhanced mode, and Google&apos;s privacy policy applies to it.
+      </p>
     </div>
   </Layout>
 );

@@ -10,6 +10,7 @@ import Logo, { LogoId } from '../components/Logo';
 import { ProjectMeta } from '../components/ProjectCard';
 import Reveal from '../components/Reveal';
 import { getPostMetas, getProjectMetas } from '../lib/content';
+import { talks } from '../lib/press';
 import type { Dach2026Headline } from '../lib/fir';
 
 interface HomeProps {
@@ -38,9 +39,11 @@ const personJsonLd = {
 
 const employers: LogoId[] = ['sunrise', 'tiktok', 'vodafone', 'alshaya', 'lastminute'];
 const stages: { id: LogoId; label: string }[] = [
-  { id: 'measurecamp', label: 'MeasureCamp (Los Angeles, London)' },
+  { id: 'measurecamp', label: 'MeasureCamp (Los Angeles, London, Zurich)' },
   { id: 'analytics-pioneers', label: 'Analytics Pioneers Summit' }
 ];
+
+const stageTalks = talks.filter((t) => t.photos && t.photos.length > 0).slice(0, 4);
 
 const stats = [
   { value: '7M+', label: 'loyalty members for AURA, launched from zero at Alshaya' },
@@ -81,6 +84,41 @@ export default function Home({ projects, posts, fir }: HomeProps) {
               <Logo key={l.id} id={l.id} label={l.label} />
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* On stage: one photo per talk, newest first; full list on /press */}
+      <section data-analytics-section="On stage" className={`${container} pt-16 md:pt-20`}>
+        <Reveal className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <h2 className="text-2xl sm:text-3xl font-semibold tracking-[-0.03em] leading-tight">On stage</h2>
+          <Link href="/press" className={arrowLink} data-analytics-event="button_click" data-analytics-label="Press and talks" data-analytics-category="Home">Press &amp; talks <Arrow /></Link>
+        </Reveal>
+        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4 lg:gap-x-6">
+          {stageTalks.map((t, i) => (
+            <Reveal key={`${t.event}-${t.date}`} delay={i * 0.05}>
+              <Link
+                href="/press"
+                className="group block"
+                data-analytics-event="select_content"
+                data-analytics-category="On stage"
+                data-analytics-label={`${t.event} ${t.date.slice(0, 4)}`}
+              >
+                <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line bg-surface">
+                  <Image
+                    src={(t.stagePhoto ?? t.photos![0]).src}
+                    alt={(t.stagePhoto ?? t.photos![0]).alt}
+                    fill
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    sizes="(min-width: 1024px) 270px, 50vw"
+                  />
+                </div>
+                <p className="mt-3 font-mono text-xs text-muted">
+                  {formatDate(t.date, 'short')} · {t.place}
+                </p>
+                <p className="mt-1 font-semibold leading-snug group-hover:text-accent-ink transition-colors">{t.event}</p>
+              </Link>
+            </Reveal>
+          ))}
         </div>
       </section>
 
