@@ -1,7 +1,7 @@
 # Builds the static site and uploads out/ to the web host on every push to main.
 # Credentials live in GitHub: Settings -> Secrets and variables -> Actions.
 #   Secrets:   FTP_SERVER, FTP_USERNAME, FTP_PASSWORD
-#   Variables: FTP_SERVER_DIR (remote web root, ending in /), FTP_PROTOCOL (ftps or ftp; default ftps)
+#   Variables: FTP_SERVER_DIR (remote web root, ending in /), FTP_PROTOCOL (ftps or ftp; default ftps; the current host only supports ftp)
 name: Deploy lrusso.it
 
 on:
@@ -18,12 +18,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Node
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
 
       # package-lock.json is gitignored, so install rather than ci
       - name: Install and build
