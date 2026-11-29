@@ -7,7 +7,7 @@ import PageHeader from '../components/PageHeader';
 import Reveal from '../components/Reveal';
 import luigiPortrait from '../public/images/luigi.jpg';
 
-const timeline = [
+const timeline: { role: string; company: string; logo?: LogoId; timeframe: string; location: string; details: string[] }[] = [
   {
     role: 'Data Collection Lead',
     company: 'Sunrise', logo: 'sunrise' as LogoId,
@@ -47,6 +47,7 @@ const timeline = [
     timeframe: 'Jul 2018 - Jan 2021',
     location: 'London & Milan',
     details: [
+      'Rebuilt the Vodafone UK analytics framework with Tealium consultants and the development teams, contributing to a 5% uplift in website conversion.',
       'Scaled Tealium IQ governance and Adobe Analytics/Target implementations across 21 markets.',
       'Integrated Adobe and Tealium SDKs into Vodafone apps with 100+ data layer variables.',
       'Rolled out OneTrust consent management and 20+ Medallia NPS survey programs.'
@@ -61,6 +62,17 @@ const timeline = [
       'Implemented analytics pixels for 8 brands across 27 markets and built GTM/GA utilities.',
       'Created BigQuery analysis and R alerting frameworks to improve data reliability.',
       'Owned data governance tool evaluation and represented the core Web Analytics team.'
+    ]
+  },
+  {
+    role: 'Course instructor',
+    company: 'Politecnico di Milano',
+    timeframe: '2016 - 2017',
+    location: 'Cremona & Milan',
+    details: [
+      'Ran a week-long summer school on building mobile apps and their business models at the Cremona campus, as tutor in 2016 and instructor in 2017.',
+      'Taught a month-long Excel course, from basics to advanced analysis, with my own reference guides (Cremona, 2017).',
+      'Led the Angular day of a cross-platform web development course run with Fondazione Cariplo (Milan, 2017).'
     ]
   }
 ];
@@ -83,7 +95,8 @@ const approaches = [
 const facts = [
   { label: 'Based in', value: 'Zurich. Previously Dubai, London and Milan.' },
   { label: 'Education', value: 'BSc and MSc, Computer Science and Engineering, Politecnico di Milano' },
-  { label: 'Tools', value: 'GTM, GA4, Adobe Analytics, Tealium, Adobe Target, BigQuery, Power BI' }
+  { label: 'Tools', value: 'GTM, GA4, Adobe Analytics, Tealium, Adobe Target, BigQuery, Power BI' },
+  { label: 'Certifications', value: 'Tealium IQ Basic, Advanced and Technical; Tealium AudienceStream; Oracle Responsys Explorer; Advanced Google Analytics' }
 ];
 
 const About = () => (
@@ -162,7 +175,7 @@ const About = () => (
                     <p className="font-mono text-xs text-muted">{item.timeframe}</p>
                     <p className="mt-1 font-mono text-xs text-muted">{item.location}</p>
                   </div>
-                  <Logo id={item.logo} height={Math.round(LOGOS[item.logo].h * 0.9)} className="text-fg/70 md:mt-5" />
+                  {item.logo && <Logo id={item.logo} height={Math.round(LOGOS[item.logo].h * 0.9)} className="text-fg/70 md:mt-5" />}
                 </div>
                 <div>
                   <h3 className="text-xl font-semibold tracking-tight">
