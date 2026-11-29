@@ -1,0 +1,6 @@
+{
+  "measurecamp-zurich": { "name": "MeasureCamp Zurich", "file": "measurecamp-zurich.png", "color": "#b74548" },
+  "debugemall": { "name": "Debug'Em All", "file": "debugemall.png", "color": "#ebdf7b" },
+  "startupgrind": { "name": "Startup Grind", "file": "startupgrind.png", "color": "#fc2945" },
+  "digitalvelocity": { "name": "Tealium Digital Velocity", "file": "digitalvelocity.png", "color": "#935af3", "radius": 14 }
+}

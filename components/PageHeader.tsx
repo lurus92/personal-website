@@ -11,11 +11,13 @@ interface PageHeaderProps {
   aside?: ReactNode;
   /** Narrow measure for reading pages (blog posts). */
   narrow?: boolean;
+  /** Brand colour of the event a post is about: drawn as a stripe along the bottom of the band. */
+  accent?: string;
 }
 
 // Navy band that continues the nav, same treatment as the homepage hero.
-const PageHeader = ({ kicker, title, intro, children, aside, narrow }: PageHeaderProps) => (
-  <section className="theme-navy bg-bg text-fg">
+const PageHeader = ({ kicker, title, intro, children, aside, narrow, accent }: PageHeaderProps) => (
+  <section className="theme-navy bg-bg text-fg" style={accent ? { borderBottom: `6px solid ${accent}` } : undefined}>
     <div
       className={`mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-14 md:pt-16 md:pb-20 ${
         narrow ? 'max-w-3xl' : 'max-w-6xl'

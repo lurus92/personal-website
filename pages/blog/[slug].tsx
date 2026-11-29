@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { BlogMeta, formatDate } from '../../components/BlogCard';
 import Layout from '../../components/Layout';
 import PageHeader from '../../components/PageHeader';
+import brands from '../../lib/event-brands.json';
 import ReadProgress from '../../components/ReadProgress';
 import { getAllPosts, getPostBySlug, getPostMetas } from '../../lib/content';
 
@@ -15,6 +16,7 @@ interface BlogPostProps {
 }
 
 const BlogPost = ({ slug, frontmatter, content, more }: BlogPostProps) => {
+  const brand = (brands as Record<string, { name: string; file: string; color: string; radius?: number }>)[frontmatter.logo];
   const articleJsonLd = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -37,6 +39,18 @@ const BlogPost = ({ slug, frontmatter, content, more }: BlogPostProps) => {
       header={
         <PageHeader
           narrow
+          accent={brand?.color}
+          aside={
+            brand ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                src={`/images/event-logos/${brand.file}`}
+                alt={brand.name}
+                className="w-full max-w-[220px] md:ml-auto"
+                style={brand.radius ? { borderRadius: brand.radius } : undefined}
+              />
+            ) : undefined
+          }
           kicker={
             <>
               <Link href="/blog" className="hover:text-fg">Writing</Link>
