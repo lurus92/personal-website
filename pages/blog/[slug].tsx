@@ -23,7 +23,7 @@ const BlogPost = ({ slug, frontmatter, content, more }: BlogPostProps) => {
     datePublished: frontmatter.date,
     author: { '@type': 'Person', name: 'Luigi Russo', url: 'https://lrusso.it' },
     mainEntityOfPage: `https://lrusso.it/blog/${slug}`,
-    ...(frontmatter.cover ? { image: `https://lrusso.it${frontmatter.cover}` } : {})
+    image: `https://lrusso.it${frontmatter.cover ?? `/images/covers/${slug}-og.png`}`
   };
 
   return (
@@ -32,7 +32,7 @@ const BlogPost = ({ slug, frontmatter, content, more }: BlogPostProps) => {
       description={frontmatter.summary}
       path={`/blog/${slug}`}
       ogType="article"
-      ogImage={frontmatter.cover}
+      ogImage={frontmatter.cover ?? `/images/covers/${slug}-og.png`}
       bleed
       header={
         <PageHeader

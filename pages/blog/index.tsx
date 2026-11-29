@@ -1,7 +1,6 @@
 import { GetStaticProps } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import BlogCard, { BlogMeta, formatDate } from '../../components/BlogCard';
+import BlogCard, { BlogMeta, PostThumb, formatDate, thumbFrame } from '../../components/BlogCard';
 import Layout from '../../components/Layout';
 import PageHeader from '../../components/PageHeader';
 import Reveal from '../../components/Reveal';
@@ -25,19 +24,12 @@ const BlogPage = ({ posts }: { posts: BlogMeta[] }) => {
       {featured && (
         <Reveal>
           <Link href={`/blog/${featured.slug}`} data-analytics-event="select_content" data-analytics-category="Blog post" data-analytics-label={featured.title} data-analytics-location="Blog featured" className="group grid gap-8 md:grid-cols-12 md:items-center">
-            {featured.cover && (
-              <div className="md:col-span-7 relative aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-white">
-                <Image
-                  src={featured.cover}
-                  alt={featured.coverAlt ?? ''}
-                  fill
-                  priority
-                  className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
-                  sizes="(min-width: 768px) 640px, 100vw"
-                />
+            {featured.thumb && (
+              <div className={`md:col-span-7 aspect-[16/10] ${thumbFrame(featured)}`}>
+                <PostThumb post={featured} priority sizes="(min-width: 768px) 640px, 100vw" />
               </div>
             )}
-            <div className={featured.cover ? 'md:col-span-5' : 'md:col-span-12'}>
+            <div className={featured.thumb ? 'md:col-span-5' : 'md:col-span-12'}>
               <p className="font-mono text-xs text-muted">
                 Latest, {formatDate(featured.date, 'long')}
               </p>

@@ -2,7 +2,7 @@ import { GetStaticProps } from 'next';
 import Head from 'next/head';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BlogMeta, formatDate } from '../components/BlogCard';
+import { BlogMeta, PostThumb, formatDate, thumbFrame } from '../components/BlogCard';
 import CloseCta from '../components/CloseCta';
 import Hero from '../components/Hero';
 import Layout from '../components/Layout';
@@ -136,15 +136,9 @@ export default function Home({ projects, posts, fir }: HomeProps) {
           {featured && (
             <Reveal className="lg:col-span-7">
               <Link href={`/blog/${featured.slug}`} className="group block" data-analytics-event="select_content" data-analytics-label={featured.title} data-analytics-category="Blog post">
-                {featured.cover && (
-                  <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-line bg-white">
-                    <Image
-                      src={featured.cover}
-                      alt={featured.coverAlt ?? ''}
-                      fill
-                      className="object-contain p-4 transition-transform duration-500 group-hover:scale-[1.02]"
-                      sizes="(min-width: 1024px) 640px, 100vw"
-                    />
+                {featured.thumb && (
+                  <div className={`aspect-[16/9] ${thumbFrame(featured)}`}>
+                    <PostThumb post={featured} sizes="(min-width: 1024px) 640px, 100vw" />
                   </div>
                 )}
                 <p className="mt-6 font-mono text-xs text-muted">{formatDate(featured.date, 'long')}</p>

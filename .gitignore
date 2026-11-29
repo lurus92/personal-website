@@ -85,3 +85,4 @@ pnpm-debug.log*
 .vercel
 .env.local
 .env
+public/images/covers/
