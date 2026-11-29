@@ -10,7 +10,8 @@ export const LOGOS = {
   alshaya: { name: 'Alshaya Group', ratio: 187 / 160, h: 46 },
   lastminute: { name: 'lastminute.com', ratio: 209 / 160, h: 30 },
   measurecamp: { name: 'MeasureCamp', ratio: 1268 / 160, h: 26 },
-  'analytics-pioneers': { name: 'Analytics Pioneers', ratio: 402 / 160, h: 40 }
+  'analytics-pioneers': { name: 'Analytics Pioneers', ratio: 402 / 160, h: 40 },
+  polimi: { name: 'Politecnico di Milano', ratio: 160 / 160, h: 50 }
 } as const;
 
 export type LogoId = keyof typeof LOGOS;

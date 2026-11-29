@@ -66,7 +66,7 @@ const timeline: { role: string; company: string; logo?: LogoId; timeframe: strin
   },
   {
     role: 'Course instructor',
-    company: 'Politecnico di Milano',
+    company: 'Politecnico di Milano', logo: 'polimi' as LogoId,
     timeframe: '2016 - 2017',
     location: 'Cremona & Milan',
     details: [
