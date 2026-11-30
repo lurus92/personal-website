@@ -9,7 +9,7 @@ import Reveal from '../components/Reveal';
 import Section from '../components/Section';
 import VideoEmbed from '../components/VideoEmbed';
 import { getPostMetas } from '../lib/content';
-import { eventNoteSlugs, press, talks } from '../lib/press';
+import { eventNoteSlugs, press, talks, yearStats } from '../lib/press';
 
 const container = 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8';
 const arrowLink = 'group inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink hover:text-fg transition-colors';
@@ -30,6 +30,22 @@ const PressPage = ({ notes }: { notes: BlogMeta[] }) => (
     }
   >
     <div className={`${container} py-14 md:py-20 space-y-24 md:space-y-32`}>
+      {/* The year in numbers: same treatment as the stats rows in the blog posts */}
+      <Reveal>
+        <p className="font-mono text-xs text-muted">{yearStats.year} in numbers</p>
+        <dl className="mt-4 grid grid-cols-2 gap-x-6 gap-y-6 border-t border-line pt-5 tabular-nums sm:grid-cols-4">
+          {yearStats.items.map((s) => (
+            <div key={s.label}>
+              <dt className="sr-only">{s.label}</dt>
+              <dd>
+                <span className={`block text-4xl font-semibold leading-none tracking-[-0.02em] ${s.key ? 'text-accent-ink' : 'text-fg'}`}>{s.value}</span>
+                <span className="mt-2 block text-sm leading-snug text-muted">{s.label}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+
       <Section title="Interviews">
         <div className="space-y-16">
           {press.map((item) => (

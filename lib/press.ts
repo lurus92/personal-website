@@ -27,6 +27,17 @@ export interface TalkItem {
   stagePhoto?: { src: string; alt: string };
 }
 
+// "The year in numbers" row at the top of /press. Source: Notion › Learning › Conferences › Conference notes.
+export const yearStats: { year: number; items: { value: string; label: string; key?: boolean }[] } = {
+  year: 2026,
+  items: [
+    { value: '19', label: 'events attended or spoken at' },
+    { value: '4', label: 'talks, from Santa Monica to Zurich', key: true },
+    { value: '6', label: 'cities in 5 countries' },
+    { value: '1', label: 'press interview' }
+  ]
+};
+
 export const press: PressItem[] = [
   {
     date: '2026-11-23',

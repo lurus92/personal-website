@@ -1,0 +1,79 @@
+---
+title: "Nine rooms in fifteen days: what San Francisco's agent builders were worried about"
+date: "2027-01-12"
+tags: ["AI agents", "MCP", "Go-to-market", "San Francisco"]
+summary: "In May I went to nine AI meetups in two weeks in San Francisco. Every room was about AI, but the worries weren't about models. They were about distribution, tokens, trust and testing. Here is what I wrote down, and what I did with it."
+place: "San Francisco"
+event: "San Francisco, May 2026"
+hidden: true
+---
+
+(Disclosure: I build AskVio, an assistant for websites, and I coined the Failed Intent Rate. Everything below is from my own notes; claims made by speakers are theirs, and I haven't checked their sources.)
+
+I spent five weeks in San Francisco this spring. The second half of May turned into a crash course: nine events in fifteen days, from a SaaS pricing panel to a hands-on session on building your own MCP server. I went in thinking I'd learn about models. I came out with a list of very old problems wearing new clothes.
+
+<figure class="viz">
+<div class="stats">
+<div><b>9</b>events, 13 to 27 May 2026</div>
+<div><b>15</b>days, from a SaaS pricing panel to an MCP workshop</div>
+<div><b>9 of 9</b>rooms about AI. Three were about go-to-market, as many as about agents</div>
+<div class="is-key"><b>1</b>note that turned into a 20-shop study</div>
+</div>
+<figcaption>The fortnight in numbers, from my conference log.</figcaption>
+</figure>
+
+<figure class="viz">
+<table class="diff">
+<thead><tr><th>Date</th><th>Room</th><th>The line I wrote down</th></tr></thead>
+<tbody>
+<tr><th>13&nbsp;May</th><td>How SaaS companies are rewriting sales</td><td>Prepare to be headless: the customer is the agent</td></tr>
+<tr><th>14&nbsp;May</th><td>Gittogether</td><td>The data layer needs to be defined for two users, agents and humans</td></tr>
+<tr><th>18&nbsp;May</th><td>AI Tinkers, GTM engineering track</td><td>Give your users something to post</td></tr>
+<tr><th>19&nbsp;May</th><td>WorkOS demo day</td><td>Feed a bot everything you've posted and it writes in your voice</td></tr>
+<tr><th>20&nbsp;May</th><td>Hiring dinner: teams in hypergrowth</td><td>Hire people who have started something, on any side</td></tr>
+<tr><th>21&nbsp;May</th><td>WorkOS MCP Night</td><td>Your user is changing</td></tr>
+<tr><th>21&nbsp;May</th><td>The AI startup operating system</td><td>Networking is the one thing you can't replace</td></tr>
+<tr><th>26&nbsp;May</th><td>Hard Problems Night for agent builders</td><td>Trust starts before you call the API</td></tr>
+<tr><th>27&nbsp;May</th><td>Toolsmith: build your own MCP server</td><td class="is-good">Why don't you build an MCP-readiness index for websites?</td></tr>
+</tbody>
+</table>
+<figcaption>One line per event. The last one is mine, and it's the one I acted on.</figcaption>
+</figure>
+
+## 1. Building got cheap. Being heard didn't.
+
+The most repeated idea of the fortnight had nothing to do with agents. A speaker at the startup operating system evening described a typical company as half engineering and half go-to-market, and said "we need more people" is no longer an excuse. The flip side came up again and again: **there is much more noise now, so marketing and sales matter more than they did.** At the MCP night someone put it bluntly: the one thing that hasn't changed is commercialisation.
+
+The GTM engineering track was the practical version. Put Claude skills in the project folder so the agent understands what you're building. Find lookalikes of your best users. And my favourite: **put something in the product that users want to share.**
+
+## 2. The next user is an agent, and it reads differently
+
+The SaaS panel declared fixed-fee pricing dead, with outcome-based pricing becoming normal, and said all software has to get ready to be headless, used by agents with no screen in front of them. At Gittogether the same idea came from the engineering side, and it was the line that hit closest to home for someone who has spent ten years on tracking: **a data layer now has two consumers, humans and agents, and needs to be designed for both.**
+
+The MCP night added that search has to become more semantic, because the user is changing. Hard Problems Night added the uncomfortable part: trust has to be earned before the agent ever calls your API, and someone has to decide where the human steps back in.
+
+## 3. Agents are expensive in ways nobody budgets for
+
+Two numbers stuck with me. At Gittogether a speaker cited an agent with **42 tools loaded and 3 used**: every tool definition costs tokens whether it's used or not, and the waste compounds. At the Toolsmith session the warning was simpler: you never know in advance how many tokens an MCP server will use.
+
+<figure class="viz">
+<div class="bars" role="img" aria-label="Tools loaded into the agent's context: 42. Tools actually used: 3.">
+<div class="bar-row"><span class="bar-label">Tools loaded</span><span class="bar-track"><span class="bar-fill is-bad-fill" style="width:100%"></span></span><span class="bar-value">42</span></div>
+<div class="bar-row"><span class="bar-label">Tools used</span><span class="bar-track"><span class="bar-fill" style="width:7%"></span></span><span class="bar-value">3</span></div>
+</div>
+<figcaption>An example cited at Gittogether. Every tool definition sits in the context window whether it's used or not.</figcaption>
+</figure>
+
+The other recurring advice: agents are good at atomic tasks, not end-to-end jobs. Build small things that work perfectly and compound on top of them. And remember that an agent has **no hands and no eyes**. It can't see what you see on the page.
+
+## 4. Quality is the founder's job now
+
+The testing talk was the one I least expected to care about and took the most from. One speaker claimed that more than half of test cases now happen in production, because some important tests can't run anywhere else. Another made the case that manual testers, the people who know the user best, are harder to replace than automation testers. My note to myself in capitals: **think of quality.** When anyone can build, the product that works every time is the one that wins.
+
+## What I did with it
+
+The last evening sent me home with a question instead of a takeaway: *why don't you build an MCP-readiness index for websites?* It joined the other notes. An agent has no eyes. A data layer needs to serve agents too. The thing that counts is whether a product actually works, not the demo.
+
+Six months later that question became the [Failed Intent Rate study of 20 DACH online shops](/fir/dach-2026/): an honest agent, plain HTML, ten shopper questions. Half of the shops never showed it a readable help page. I told [the story of that note](/blog/fir-audit-origin/) separately. This post is the room it came from.
+
+If you're building agents in Europe and want to compare notes with San Francisco's, write to me at [luigi@lrusso.it](mailto:luigi@lrusso.it).
