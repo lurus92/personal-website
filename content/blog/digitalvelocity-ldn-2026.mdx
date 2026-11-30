@@ -1,0 +1,110 @@
+---
+title: "Digital Velocity 2026 said \"build an agentic front door\". Eight months later, I checked who has one."
+date: "2026-12-08"
+tags: ["Tealium", "CDP", "AI agents", "Data collection", "Failed Intent Rate"]
+summary: "Day one of Tealium's conference in London was about clean data collection. Day two was about agents. I went back to my notes after measuring how 20 DACH shops look to an AI agent, and the gap between the stage and the shop floor is wide."
+place: "London"
+event: "Tealium Digital Velocity 2026"
+logo: "digitalvelocity"
+hidden: true
+---
+
+(Disclosure: I build AskVio, an assistant for websites, and I coined the Failed Intent Rate. Tealium didn't sponsor or review this post. The figures from the stage are as speakers presented them; I haven't checked their sources.)
+
+In March I was in London for Tealium's Digital Velocity, two days on customer data. I wrote up [the 2025 edition](/blog/digitalvelocity-ldn-2025/) the week after. This year's notes sat in a drawer for eight months, because day two was about the thing I then spent the rest of the year measuring.
+
+<figure class="viz">
+<div class="stats">
+<div><b>2</b>days in London, 16–17 March 2026</div>
+<div><b>25</b>data layer variables at BBVA, one of Spain's largest banks</div>
+<div><b>30</b>activation use cases in 16 months at one rail operator</div>
+<div class="is-bad-key"><b>17%</b>of companies said to get "high utilisation" from their CDP</div>
+</div>
+<figcaption>Numbers from the stage. The last one deserves a second look before anyone buys another platform.</figcaption>
+</figure>
+
+## Day one: the unglamorous part still decides everything
+
+The data collection sessions made one point again and again: **quality beats volume**, and someone in the company has to own what the data is worth. The new features (connectors that read straight from BigQuery, Snowflake and AWS, a rule builder for consent orchestration) only pay off on top of that.
+
+A talk on signals put the requirements in four words. I've used them since as a checklist:
+
+<figure class="viz">
+<ol class="flow">
+<li><strong>Timely</strong>A signal that arrives after the moment has passed can't change it.</li>
+<li><strong>Analysable</strong>It has to land in a shape someone can query without a project.</li>
+<li><strong>Resilient</strong>It has to arrive at all: ad blockers, consent, flaky networks.</li>
+<li><strong>Diverse</strong>It has to cover the answers you didn't expect, not only the happy path.</li>
+</ol>
+<figcaption>Four properties of a useful signal, from the day-one sessions.</figcaption>
+</figure>
+
+STIHL's case was the most honest of the day: limited budget, limited tech, a hard CRM integration, and country teams that didn't want change. Their advice was blunt. **Start with cart abandonment.** It's the use case where the uplift in conversion shows up fastest, and once other departments see a number move they start asking for the next use case themselves. Use cases that create pull scale; use cases you push onto people don't.
+
+### Five things BBVA does that most data layers don't
+
+The session I took the most notes in was BBVA's. Their data layer has only 25 variables, and they protect it like production code.
+
+<figure class="viz">
+<table class="diff">
+<thead><tr><th>Technique</th><th>What it does</th><th>Why it's worth copying</th></tr></thead>
+<tbody>
+<tr><th>Schema-validated data layer</th><td>A normaliser checks every data layer push against a JSON schema</td><td class="is-good">Bad data is rejected at the source, not cleaned in the warehouse</td></tr>
+<tr><th>Vendor tag killer</th><td>An extension stops vendor tags from firing on 404 pages</td><td class="is-good">Error pages stop polluting audiences and attribution</td></tr>
+<tr><th>Shadow badging</th><td>A badge on top of a badge, set when a business rule fails</td><td class="is-good">Broken segmentation rules become visible instead of silent</td></tr>
+<tr><th>PII scrubbing in functions</th><td>Server-side functions strip personal data before it moves on</td><td class="is-good">Privacy is enforced in one place, not trusted to every tag</td></tr>
+<tr><th>Canary connectors</th><td>A random number sends a connector only a small share of traffic at first</td><td>Safer releases. The client-side version can be tampered with, so a server-side split is better</td></tr>
+</tbody>
+</table>
+<figcaption>BBVA's safeguards, as presented. None of them needs a new tool, only discipline.</figcaption>
+</figure>
+
+## Day two: everything was about agents
+
+The second day changed register. The message from the main stage was that **agents are coming, and every company needs an "agentic front door"**: not building one, a speaker said, will look like not having a website did twenty years ago. Tealium's own announcements followed the same line:
+
+- **AEO, agent engine optimisation:** what an AI agent sees on your site, and how it behaves when it browses with a customer.
+- **Loading agent features only for agents**, so human visitors don't pay for them in page speed.
+- **A data collection agent** that checks whether the data layer is implemented correctly.
+- **An MCP integration with Claude**, and prompt-driven setup for Tealium itself.
+- **On-device AI** through the new SDK, running on the phone's own chip.
+
+Not every claim aged equally well. The pitch for on-device AI included "no consent needed, because the data never leaves the device". That's a legal question, not a technical one, and I wouldn't build a consent strategy on a keynote line.
+
+The customer sessions were more grounded. Zooplus showed that a happy customer at one step can still have a poor journey overall, and the 17% figure for CDP utilisation came up in the same part of the day. A rail operator's team showed what steady work looks like: 30 use cases in 16 months, about two a month, 350 audiences and seven-figure revenue attributed to them. And the closing talk by retail commentator Mary Portas gave the line that stuck: **machines do the thinking, humans do the feelings**. Meaning, trust and judgment stay human.
+
+## Eight months later: who actually opened the front door?
+
+"What an AI agent sees on your site" is a question you can answer with data. In October I sent an openly identified agent to 20 well-known online shops in Switzerland, Germany and Austria and asked ten everyday questions: return windows, delivery costs, paying by invoice. It read pages the way many assistants do, plain HTML and no JavaScript, and respected robots.txt. Here is how far it got.
+
+<figure class="viz">
+<div class="bars bars-funnel" role="img" aria-label="Of 20 shops checked, 19 were reachable, 14 let the agent in, and 10 had help pages readable without JavaScript.">
+<div class="bar-row"><span class="bar-label">Checked</span><span class="bar-track"><span class="bar-fill is-quiet-fill" style="width:100%"></span></span><span class="bar-value">20</span></div>
+<div class="bar-row"><span class="bar-label">Reachable</span><span class="bar-track"><span class="bar-fill is-quiet-fill" style="width:95%"></span></span><span class="bar-value">19</span></div>
+<div class="bar-row"><span class="bar-label">Let the agent in</span><span class="bar-track"><span class="bar-fill is-quiet-fill" style="width:70%"></span></span><span class="bar-value">14</span></div>
+<div class="bar-row"><span class="bar-label">Help readable</span><span class="bar-track"><span class="bar-fill" style="width:50%"></span></span><span class="bar-value">10</span></div>
+</div>
+<figcaption>The agentic front door in practice: half of the shops never showed a readable help page. Full results at <a href="/fir/dach-2026/">lrusso.it/fir/dach-2026</a>.</figcaption>
+</figure>
+
+Two details make the gap with the conference stage sharper:
+
+<figure class="viz">
+<div class="stats">
+<div class="is-bad-key"><b>4 of 20</b>refused the agent at the server, two of them while robots.txt allowed AI agents in</div>
+<div class="is-bad-key"><b>4 of 20</b>render their help pages only with JavaScript</div>
+<div class="is-key"><b>6%</b>Failed Intent Rate across the 10 shops an agent could read: 94 of 100 questions answered</div>
+</div>
+<figcaption>The answers exist. The door is what's shut.</figcaption>
+</figure>
+
+The shops that let the agent read had already written almost every answer. The problem isn't content, and it isn't a missing chatbot. It's the basics: a firewall rule that contradicts robots.txt, or a help centre that's an empty page until JavaScript runs. In March the conversation on stage had already moved on to MCP servers and agents that answer with UI fragments. On the shop floor, half of the doors weren't open yet.
+
+## What I'd take from Digital Velocity 2026 into 2027
+
+1. **Start with one use case people can feel.** Cart abandonment still wins arguments faster than any roadmap.
+2. **Treat the data layer like an API.** A schema, a test, and a kill switch for pages that shouldn't fire tags.
+3. **Look at your site the way an agent does before you build one.** Fetch your returns page with `curl`, without JavaScript, with an honest user agent. If the answer isn't in what comes back, no agent you build on top will find it. [fir-audit](/blog/fir-ai-judge-validation/) does this for ten questions at once.
+4. **Be sceptical of the shortcuts.** Low CDP utilisation is an organisation problem, and on-device processing isn't a consent strategy.
+
+The 2027 Failed Intent Index will repeat the DACH sample and add Italy, the UK and the UAE. If you want your site in it, or want to see it the way an agent does now, write to me at [luigi@lrusso.it](mailto:luigi@lrusso.it).
