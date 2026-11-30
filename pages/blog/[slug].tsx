@@ -57,6 +57,7 @@ const BlogPost = ({ slug, frontmatter, content, more }: BlogPostProps) => {
               <span className="mx-2" aria-hidden="true">/</span>
               {formatDate(frontmatter.date, 'long')}
               {frontmatter.place ? `, ${frontmatter.place}` : ''}
+              {frontmatter.hidden && <span className="ml-3 rounded border border-amber-400/60 px-1.5 py-0.5 text-amber-300">DRAFT, not public</span>}
             </>
           }
           title={frontmatter.title}

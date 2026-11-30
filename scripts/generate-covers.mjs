@@ -129,12 +129,14 @@ async function render(tree, width, height, file, title) {
   fs.writeFileSync(file, png);
 }
 
+// Drafts get covers only in `npm run dev:drafts`, never during a build (prebuild), so no draft image ships
+const drafts = process.env.SHOW_DRAFTS === '1' && process.env.npm_lifecycle_event !== 'prebuild';
 fs.mkdirSync(OUT, { recursive: true });
 let n = 0;
 for (const f of fs.readdirSync(BLOG).filter((f) => /\.mdx?$/.test(f))) {
   const slug = f.replace(/\.mdx?$/, '');
   const { data: fm } = matter(fs.readFileSync(path.join(BLOG, f), 'utf-8'));
-  if (fm.hidden || fm.cover) continue;
+  if ((fm.hidden && !drafts) || fm.cover) continue;
   await render(ogTree(fm), 1200, 630, path.join(OUT, `${slug}-og.png`), fm.title);
   await render(thumbTree(fm), 800, 500, path.join(OUT, `${slug}-thumb.png`));
   n++;

@@ -10,7 +10,8 @@
     "lint": "next lint",
     "covers": "node scripts/generate-covers.mjs",
     "prebuild": "node scripts/generate-covers.mjs",
-    "predev": "node scripts/generate-covers.mjs"
+    "predev": "node scripts/generate-covers.mjs",
+    "dev:drafts": "SHOW_DRAFTS=1 npm run dev"
   },
   "dependencies": {
     "geist": "^1.7.2",

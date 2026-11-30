@@ -12,6 +12,8 @@ export interface BlogMeta {
   coverAlt?: string | null;
   thumb?: string;
   thumbGenerated?: boolean;
+  /** hidden: true in frontmatter; only listed under `npm run dev:drafts` */
+  draft?: boolean;
 }
 
 /** Image for a post: generated covers fill the frame, own covers (diagrams) sit on white with padding. */
@@ -26,6 +28,10 @@ export const PostThumb = ({ post, sizes, priority }: { post: BlogMeta; sizes: st
       sizes={sizes}
     />
   ) : null;
+
+export const DraftBadge = () => (
+  <span className="mr-2 inline-block rounded border border-amber-500/60 bg-amber-400/15 px-1.5 py-0.5 align-middle font-mono text-[11px] font-medium uppercase tracking-wide text-amber-700">Draft</span>
+);
 
 export const thumbFrame = (post: BlogMeta) =>
   `relative overflow-hidden rounded-2xl border border-line ${post.thumbGenerated ? 'bg-[#0b1220]' : 'bg-white'}`;
@@ -47,6 +53,7 @@ const BlogCard = ({ post }: { post: BlogMeta }) => (
     )}
     <div>
       <h3 className="text-xl sm:text-2xl font-semibold tracking-tight leading-snug group-hover:text-accent-ink transition-colors [text-wrap:balance]">
+        {post.draft && <DraftBadge />}
         {post.title}
       </h3>
       <p className="mt-2 max-w-[65ch] text-muted">{post.summary}</p>
