@@ -1,0 +1,49 @@
+---
+title: "The note that became fir-audit"
+date: "2026-11-30"
+tags: ["AI agents", "Failed Intent Rate", "MCP", "Building in public"]
+summary: "On 27 May, at an MCP workshop in San Francisco, I wrote myself one question. Six months later it was a study of 20 online shops, presented at MeasureCamp Zurich. Here is how one line got there."
+place: "Dubai"
+hidden: false
+headline: "San Francisco"
+---
+
+(Disclosure: I build AskVio, an assistant for websites, and I coined the Failed Intent Rate. The study this post is about needs no AskVio, and no shop's result depends on using it.)
+
+On 27 May 2026 I was in San Francisco, at a hands-on workshop called *Toolsmith: build your own MCP server*. MCP is the protocol that lets AI agents call tools and read data from other systems. My notes from that evening are short. Two lines matter here.
+
+The first was a tip from the session: to understand a website, use plain `curl` requests more than web-fetch tools, because they tell you more about what the site actually sends.
+
+The second was a question I wrote to myself, in Italian: *why don't you build an MCP-readiness index for websites?*
+
+## A question, not a product
+
+I didn't build it that week. Three days later, at MeasureCamp Los Angeles, I presented the [Failed Intent Rate](/fir/) for the first time: the share of visitor questions a website fails to answer. That version measures live traffic through an on-site assistant, so it only works where an assistant is already installed.
+
+The note kept coming back, though, because it pointed at the other side of the same problem. If more and more shopping questions reach a website through an AI assistant instead of a person, the first thing worth knowing is not how clever the assistant is. It's whether the site lets the assistant read anything at all.
+
+Over the summer I spent a lot of time on WebMCP, the proposal for websites to offer tools directly to agents, and gave talks on it in Munich and London. Those conversations made the note's question sharper. Before asking whether a shop exposes the right tools to an agent, you have to ask something more basic: can an ordinary agent get in, find the help pages, and answer the ten questions every shopper asks?
+
+## From one line to a method
+
+That question is measurable from outside, on any site, with nothing installed. It became the audit variant of the Failed Intent Rate and the tool behind it, [fir-audit](/blog/fir-ai-judge-validation/):
+
+- an agent that identifies itself honestly, respects robots.txt and reads plain HTML with no JavaScript, which is the `curl` view from my notes;
+- the same ten shopper questions for every shop, from return windows to paying by invoice;
+- a language model as judge, made to quote the page word for word, with every failure checked by hand.
+
+In October I ran it on 20 well-known shops in Switzerland, Germany and Austria. On 21 November I presented the results at MeasureCamp Zurich.
+
+## What the index found
+
+The answer to my May question turned out to be about access more than content. Ten of the 20 shops never showed the agent a single readable help page. Four refused it at the server, two of them while their robots.txt allowed AI agents in. Four only render their help pages with JavaScript. One was unreachable and one let the agent in only some of the time. The ten that did let it read answered 94 of the 100 questions, a Failed Intent Rate of 6%.
+
+In other words, most shops have already written the answers. Half of them just can't be read by the visitors that are starting to ask on a shopper's behalf. [The full results, shop by shop](/fir/dach-2026/), are public, and every shop saw its own result first.
+
+## Why I'm telling this
+
+Partly because the origin of a metric matters when you ask people to trust it. This one didn't start in a lab. It started as a question scribbled during someone else's workshop, and every step since then is documented: the [definition](/fir/), the [method](/fir/method/), and how I [validated the AI judge](/blog/fir-ai-judge-validation/).
+
+And partly because the next step is bigger. The 2027 Failed Intent Index will repeat the DACH sample for a year-on-year comparison and add Italy, the UK and the UAE. If you run a shop in one of those markets, or want to run fir-audit on your own site, write to me at [luigi@lrusso.it](mailto:luigi@lrusso.it).
+
+The original note is still in my Notion, in Italian, between a tip about ngrok and a reminder to look at the slides.
