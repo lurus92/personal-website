@@ -57,11 +57,23 @@ function MyApp({ Component, pageProps }: AppProps) {
           window.gtag = gtag;
           gtag('js', new Date());
           var gaLocal = /^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(window.location.hostname);
-          gtag('config', '${GA_ID}', gaLocal ? { send_page_view: false, debug_mode: true } : { send_page_view: false });
+          // ?internal=1 / ?internal=0 marks this browser as Luigi's (see lib/analytics.ts)
+          var gaInternal = false;
+          try {
+            var internalParam = new URLSearchParams(window.location.search).get('internal');
+            if (internalParam === '1') localStorage.setItem('askvio_internal', '1');
+            if (internalParam === '0') localStorage.removeItem('askvio_internal');
+            gaInternal = localStorage.getItem('askvio_internal') === '1';
+          } catch (e) {}
+          var gaConfig = { send_page_view: false };
+          if (gaLocal) gaConfig.debug_mode = true;
+          if (gaInternal) gaConfig.traffic_type = 'internal';
+          gtag('config', '${GA_ID}', gaConfig);
           gtag('event', 'page_view', {
             page_location: window.location.href,
             page_path: window.location.pathname,
             page_title: document.title,
+            traffic_type: gaInternal ? 'internal' : undefined,
             send_to: '${GA_ID}'
           });
         `}

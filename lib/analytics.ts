@@ -40,6 +40,21 @@ type Params = Record<string, string | number | boolean | undefined>;
 /** Local dev hosts: hits carry debug_mode, so GA4's Developer traffic filter drops them. */
 export const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
 
+/**
+ * Luigi's own browsers: ?internal=1 (off: ?internal=0) stores a flag, and every hit
+ * then carries traffic_type=internal, which the GA4 Internal Traffic filter drops.
+ * Same storage key the AskVio widget reads, so its events from this site are dropped too.
+ */
+export const INTERNAL_KEY = 'askvio_internal';
+
+function isInternal(): boolean {
+  try {
+    return window.localStorage.getItem(INTERNAL_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function track(event: string, params: Params = {}) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
   // Explicit destination: the AskVio widget on this site configures AskVio's own GA4
@@ -47,6 +62,7 @@ export function track(event: string, params: Params = {}) {
   window.gtag('event', event, {
     ...params,
     ...(LOCAL_HOST.test(window.location.hostname) ? { debug_mode: true } : {}),
+    ...(isInternal() ? { traffic_type: 'internal' } : {}),
     send_to: GA_ID
   });
 }
