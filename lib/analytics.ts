@@ -17,8 +17,15 @@
  *   contact_email_click  mailto: links. params: link_url, cta_location
  *   generate_lead        a call actually booked in the Calendly popup
  *                        params: method
+ *   askvio_click         any link to askvio.app (key event; also sent as click)
+ *                        params: link_url, link_text, cta_location
  *   read_progress        blog posts at 25 / 50 / 75 / 100 % read
  *                        params: percent_scrolled, post_slug
+ *
+ * Every event is sent with send_to: G-Q55G0RTMMZ, because the AskVio widget on
+ * the site configures a second GA4 property. On localhost hits carry debug_mode.
+ *
+ * Key events (marked in GA4 Admin): generate_lead, contact_email_click, askvio_click.
  *
  * The automatic events are sent in code, not by GA4 enhanced measurement, so
  * they work regardless of the property settings. If enhanced measurement's
@@ -30,9 +37,18 @@ export const GA_ID = 'G-Q55G0RTMMZ';
 
 type Params = Record<string, string | number | boolean | undefined>;
 
+/** Local dev hosts: hits carry debug_mode, so GA4's Developer traffic filter drops them. */
+export const LOCAL_HOST = /^(localhost|127\.0\.0\.1|\[::1\])$/;
+
 export function track(event: string, params: Params = {}) {
   if (typeof window === 'undefined' || typeof window.gtag !== 'function') return;
-  window.gtag('event', event, params);
+  // Explicit destination: the AskVio widget on this site configures AskVio's own GA4
+  // property, and a bare gtag('event') would reach it too.
+  window.gtag('event', event, {
+    ...params,
+    ...(LOCAL_HOST.test(window.location.hostname) ? { debug_mode: true } : {}),
+    send_to: GA_ID
+  });
 }
 
 export function trackPageView(url: string) {
@@ -102,6 +118,10 @@ export function handleDocumentClick(event: MouseEvent) {
   }
 
   if (/^https?:$/.test(url.protocol) && url.hostname !== window.location.hostname) {
+    // Key event: a visitor went from the personal site to AskVio.
+    if (/(^|\.)askvio\.app$/.test(url.hostname)) {
+      track('askvio_click', { link_url: url.href, link_text: text, cta_location: locate(link) });
+    }
     track('click', {
       link_url: url.href,
       link_domain: url.hostname,

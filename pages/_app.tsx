@@ -56,11 +56,13 @@ function MyApp({ Component, pageProps }: AppProps) {
           function gtag(){dataLayer.push(arguments);}
           window.gtag = gtag;
           gtag('js', new Date());
-          gtag('config', '${GA_ID}', { send_page_view: false });
+          var gaLocal = /^(localhost|127\\.0\\.0\\.1|\\[::1\\])$/.test(window.location.hostname);
+          gtag('config', '${GA_ID}', gaLocal ? { send_page_view: false, debug_mode: true } : { send_page_view: false });
           gtag('event', 'page_view', {
             page_location: window.location.href,
             page_path: window.location.pathname,
-            page_title: document.title
+            page_title: document.title,
+            send_to: '${GA_ID}'
           });
         `}
       </Script>
