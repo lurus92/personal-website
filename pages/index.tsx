@@ -299,7 +299,7 @@ export default function Home({ projects, posts, fir }: HomeProps) {
                     </div>
                     {p.image && (
                       <div className="relative h-24 sm:h-28 lg:h-auto lg:min-h-[7rem] overflow-hidden rounded-lg border border-line bg-[#0b1220]">
-                        <Image src={`/images/${p.image}`} alt={`${p.name} screenshot`} fill className="object-cover object-top" sizes="180px" />
+                        <Image src={`/images/${p.image}`} alt={`${p.name} screenshot`} fill className="object-cover object-center" sizes="180px" />
                       </div>
                     )}
                   </Link>

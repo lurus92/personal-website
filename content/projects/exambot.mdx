@@ -2,40 +2,37 @@
 slug: "exambot"
 index: 2
 name: "ExamBot"
-statusColor: "green"
-status: "Public Beta"
-tags: ["Education", "EdTech", "AI", "Assessment", "Learning"]
-summary: "An AI-powered platform that generates, corrects, and explains exams automatically, helping students study smarter and educators save time."
-techStack: ["Firebase", "Cloud Functions", "OpenAI", "Stripe", "JavaScript"]
+statusColor: "yellow"
+status: "Paused · 2024–25"
+tags: ["EdTech", "AI", "Assessment"]
+summary: "Timed practice exams on any subject in 84 languages, generated and corrected by AI, with feedback that explains each mistake. My first AI product with paying plans."
+techStack: ["JavaScript", "Firebase (Auth, Firestore, Hosting)", "Cloud Functions", "OpenAI GPT-3.5 Turbo", "Stripe subscriptions"]
 icon: "exambot-icon.png"
-heroImage: "exambot-hero.png"
+heroImage: "exambot-cover.webp"
+heroImageAlt: "ExamBot on three phones: choosing a course, a timed exam question worth 15 points, and the difficulty settings"
 screenshots:
-  - "exambot-screen-1.jpg"
+  - "exambot-course.webp"
+  - "exambot-difficulty.webp"
+  - "exambot-exam.webp"
 ---
 
-**ExamBot** is an AI-driven platform designed to automate one of the most time-consuming and cognitively expensive parts of education: **exam creation and correction**.
+**ExamBot** writes a practice exam on whatever you are studying, times it, grades it and tells you why each wrong answer is wrong. It ran with real users and paid plans from 2024 to early 2025. Development is paused; the beta is still online.
 
-The original problem was very concrete. Exams are expensive to design well, slow to correct, and often provide poor feedback. On the student side, most tools stop at “practice questions” without real evaluation. On the educator side, assessment scales badly. ExamBot sits exactly in that gap.
+## How an exam works
 
-The core value proposition is simple:
+1. **Pick a subject.** A broad course title ("Introduction to Finance") gives a broad exam; a narrow topic ("Limits") gives focused exercises.
+2. **Set the exam.** One slider for difficulty, one for theory versus practice, and a length of 30 minutes, one hour or two hours.
+3. **Sit it against the clock.** Each question carries points: open answers, exercises and multiple-response questions.
+4. **Get it corrected.** Every answer is graded and explained, so the feedback teaches something instead of just returning a score. You can retake the exam or generate a new one.
 
-* generate structured exams on demand,
-* correct them automatically,
-* and provide **clear, pedagogical feedback**, not just a score.
+It works in 84 languages, chosen at the start, because students don't revise in English only.
 
-From day one, the focus was on **usefulness over novelty**. ExamBot does not try to replace teachers or invent new pedagogy. It accelerates what already works. Users can define subject, difficulty, format, and constraints, and the system produces exams that are coherent, balanced, and correctable by design.
+## The decisions that mattered
 
-Technically, ExamBot was built with a **production-first mindset**:
+Generating and correcting an exam costs real money in API calls, so you register before you generate. Cost also shaped the pricing: a free plan with one exam a week, then Plus, Pro and Ultra subscriptions through Stripe for more exams and corrections.
 
-* **Firebase** for authentication, persistence, and scalability
-* **Cloud Functions** to orchestrate exam generation, correction, and scoring pipelines
-* **OpenAI models** for content generation, reasoning, and explanation
-* **Stripe** for real payments, with cost-aware onboarding to keep API usage sustainable
+ExamBot grew out of **BrightLearnAI**, an earlier experiment (2023–24) that generated whole courses with AI. ExamBot narrowed that down to the part with the clearest value for a student: finding out what you don't know yet.
 
-One important architectural decision was to put **user registration before exam creation**. This wasn’t a growth hack — it was a necessity. Generating and correcting exams is expensive, and ExamBot treats AI calls as a real production cost, not an abstract one. This constraint shaped both UX and business logic in a disciplined way.
+## Why it's paused
 
-Another deliberate choice was transparency. ExamBot explains *why* an answer is wrong, not just that it is. The goal is learning, not automation for its own sake. If a correction cannot be explained clearly, it’s not good enough.
-
-On a personal level, ExamBot represents a shift from “AI experiments” to **shipping a real product with real users and real costs**. It forced decisions about pricing, limits, abuse prevention, and UX trade-offs — the unglamorous parts of building something that actually runs in production.
-
-ExamBot is live, evolving, and intentionally focused. It’s not an edtech platform trying to do everything. It does one thing well: it turns exams from a bottleneck into a scalable, intelligible process.
+The product worked; distribution was the hard part. Selling to schools is slow, and selling to students needs daily habits, like streaks and a proper mobile app, which ExamBot never had. That is what a second version would start from.

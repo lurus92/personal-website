@@ -56,7 +56,7 @@ const ProjectPage = ({ slug, frontmatter, content }: ProjectPageProps) => {
                 data-analytics-category="Project"
                 data-analytics-location="Header"
               >
-                Visit {frontmatter.urlLabel ?? frontmatter.name} <span aria-hidden="true" className="ml-1.5">↗</span>
+                {frontmatter.urlCta ?? `Visit ${frontmatter.urlLabel ?? frontmatter.name}`} <span aria-hidden="true" className="ml-1.5">↗</span>
               </a>
             </div>
           )}

@@ -8,7 +8,13 @@ import { getProjectMetas } from '../../lib/content';
 import { hackathons } from '../../lib/hackathons';
 import Image from 'next/image';
 
-const ProjectsPage = ({ projects }: { projects: ProjectMeta[] }) => (
+const ProjectsPage = ({ projects }: { projects: ProjectMeta[] }) => {
+  // Order on the page: lead product (wide), other products, hackathon builds, then personal tools.
+  const products = projects.filter((p) => p.section !== 'tools');
+  const tools = projects.filter((p) => p.section === 'tools');
+  const [lead, ...rest] = products;
+
+  return (
   <Layout
     title="Projects"
     path="/projects"
@@ -24,8 +30,13 @@ const ProjectsPage = ({ projects }: { projects: ProjectMeta[] }) => (
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
       <div className="grid gap-6 md:grid-cols-2">
-        {projects.map((project, i) => (
-          <Reveal key={project.slug} delay={0.05 * (i % 2)}>
+        {lead && (
+          <Reveal className="md:col-span-2">
+            <ProjectCard project={lead} wide />
+          </Reveal>
+        )}
+        {rest.map((project, i) => (
+          <Reveal key={project.slug} delay={0.05 * (i % 2)} className="h-full">
             <ProjectCard project={project} />
           </Reveal>
         ))}
@@ -81,10 +92,27 @@ const ProjectsPage = ({ projects }: { projects: ProjectMeta[] }) => (
           ))}
         </div>
       </section>
+
+      {tools.length > 0 && (
+        <section id="tools" className="mt-24 scroll-mt-24" data-analytics-section="Tools">
+          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold tracking-[-0.03em]">Personal tools</h2>
+          <p className="mt-3 max-w-[62ch] text-lg text-muted">
+            Things I built for my own use and published as open source.
+          </p>
+          <div className="mt-10 grid gap-6">
+            {tools.map((project) => (
+              <Reveal key={project.slug}>
+                <ProjectCard project={project} wide />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
     </div>
     <CloseCta location="Projects" title="Want to build something together?" />
   </Layout>
-);
+  );
+};
 
 export const getStaticProps: GetStaticProps = async () => ({ props: { projects: getProjectMetas() } });
 

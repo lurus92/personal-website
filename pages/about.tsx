@@ -143,7 +143,7 @@ const About = () => (
           <p>
             I combine strategy with hands-on delivery: measurement frameworks, governed GTM and Tealium containers, GA4
             and Adobe Analytics roll-outs. These days I put the same rigour into building AI products at Russo
-            Technologies, starting with <Link href="/projects/inquiro" className="text-accent-ink underline underline-offset-[3px] decoration-accent/40 hover:decoration-accent">AskVio</Link>.
+            Technologies, starting with <Link href="/projects/askvio" className="text-accent-ink underline underline-offset-[3px] decoration-accent/40 hover:decoration-accent">AskVio</Link>.
           </p>
           <p>
             I studied Computer Science and Engineering at Politecnico di Milano. I also write science fiction as Lewis

@@ -3,37 +3,31 @@ slug: "wingman"
 index: 1
 name: "Wingman"
 statusColor: "yellow"
-status: "In Development"
-tags: ["Dating", "AI", "Social", "Matching", "Psychometrics"]
-summary: "An AI-driven dating app focused on deep compatibility and intentional introductions, removing swiping and superficial matching dynamics."
-techStack: ["Firebase", "Cloud Functions", "OpenAI", "Mobile App"]
+status: "Built · not yet in the stores"
+tags: ["Dating", "AI", "Mobile"]
+summary: "A dating app with no swiping. An AI assistant gets to know you in conversation, then sends a few curated matches a day, each with the reason it was picked."
+techStack: ["JavaScript + Vite", "Capacitor (iOS, Android)", "Firebase (Auth, Firestore, Storage, Messaging)", "34 Cloud Functions", "OpenAI GPT-4o and GPT-4o mini", "RevenueCat", "AdMob"]
 icon: "wingman-icon.png"
-heroImage: "wingman-screen-1.png"
+heroImage: "wingman-cover.webp"
+heroImageAlt: "Wingman on two phones: a profile with matches who are interested, and the AI assistant showing how well it knows the user"
 screenshots:
-  - "wingman-screen-1.png"
-  - "wingman-screen-2.png"
+  - "wingman-profile.webp"
+  - "wingman-matches.webp"
 ---
 
-**Wingman** is an AI-based dating application built as a direct reaction to the dominant mechanics of modern dating apps.
+**Wingman** is a dating app built against the way dating apps usually work. They are designed to keep you swiping. Wingman is designed so you swipe zero times.
 
-Most dating platforms optimize for engagement, not outcomes. Infinite swiping, shallow signals, and gamified feedback loops produce activity, but not necessarily connection. Wingman starts from the opposite assumption: **less choice, more context, better intent**.
+## How it works
 
-The app removes swiping entirely. Instead, users go through a structured onboarding that captures personality traits, values, preferences, communication style, and expectations. This information is stored as a rich, flexible profile rather than a fixed schema, allowing the system to reason about compatibility instead of simple filters.
+* **You talk, it listens.** Onboarding is a chat with an AI assistant rather than a long form. It asks about your values, how you communicate and what you're looking for, and a gauge on your profile shows how well it knows you so far.
+* **A few matches a day.** Instead of hundreds of profiles, you get a small daily selection with a compatibility score and a one-line reason, such as a shared love of photography and travel.
+* **Introductions instead of "hey".** When two people match, the AI writes an opener based on what they actually have in common.
+* **Clear endings.** If one side declines, the chat locks. Nobody is left on read.
 
-Matching in Wingman is **curated and limited**. Users don’t browse hundreds of profiles. They receive a small number of high-quality matches computed by the system, with clear explanations of *why* a match exists. The goal is to shift the mental model from “shopping” to “considering”.
+The limits on matches and messages are deliberate. Scarcity makes people pay attention to the few profiles they get.
 
-A defining feature is the concept of **introductions**. Conversations don’t start by default. When two users are matched, the AI can generate a contextual introduction — a short, meaningful opener grounded in shared traits or values. This lowers the activation energy while avoiding generic icebreakers.
+## How far it went
 
-From a technical standpoint, Wingman is designed around flexibility and iteration:
+This is the most complete app I've built. One JavaScript codebase runs on iOS and Android through Capacitor. Behind it, 34 Cloud Functions handle onboarding, daily matching, introductions and notifications, with OpenAI models for the profile synthesis and compatibility reasoning. Subscriptions run through RevenueCat, there are ads for the free tier, and the interface is localized.
 
-* **Firebase / Firestore** stores highly structured but evolving user profiles in JSON form
-* **Cloud Functions** handle matchmaking, daily match computation, and introduction logic
-* **OpenAI models** are used for personality synthesis, compatibility reasoning, and message generation
-* The mobile app acts primarily as a client to a rules-driven backend rather than embedding logic locally
-
-One important constraint is **intentional friction**. Wingman is not designed to maximize daily usage. Limits on matches, introductions, and interactions are deliberate. Scarcity is used to increase attention, not addiction.
-
-On a personal level, Wingman is the most opinionated project I’ve built. It encodes a clear stance: technology should *reduce noise*, not amplify it. Building it forced me to formalize assumptions about relationships, communication, and how incentives shape behavior — and then translate those assumptions into product constraints.
-
-Wingman is still in development, but its direction is stable.
-It’s not trying to win the dating app market. It’s trying to build a **different category altogether**: slower, more deliberate, and aligned with how meaningful relationships actually start.
+It isn't in the App Store or Google Play yet. The product is done; what's left is store setup and the last round of testing.

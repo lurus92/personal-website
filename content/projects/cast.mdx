@@ -1,38 +1,42 @@
 ---
 slug: "cast"
 index: 3
+section: "tools"
 name: "Cast"
 statusColor: "green"
-status: "Live on GitHub"
-tags: ["Finance", "Wealth", "Forecasting", "FIRE", "Personal Analytics"]
-summary: "A personal wealth forecasting tool to simulate future net worth under different scenarios, assumptions, and life choices."
-techStack: ["SwiftUI", "Firebase", "Charts", "Cloud Functions"]
+status: "Open source"
+url: "https://github.com/lurus92/Cast"
+urlLabel: "github.com/lurus92/Cast"
+urlCta: "See the code on GitHub"
+tags: ["Personal finance", "Forecasting", "FIRE"]
+summary: "A wealth forecaster that runs entirely in the browser: best, average and worst case for every asset, money flows between them, and the year you could stop working."
+techStack: ["Vanilla JavaScript", "Chart.js", "Google Charts (Sankey)", "Capacitor (iOS, Android)", "localStorage, no backend"]
 icon: "cast-icon.png"
-heroImage: "cast-screen-1.png"
+heroImage: "cast-cover.webp"
+heroImageAlt: "Cast on three phones: the asset list, the 20-year forecast with best, average and worst case, and the money-flow diagram"
 screenshots:
-  - "cast-screen-1.png"
-  - "cast-screen-2.png"
-  - "cast-screen-3.png"
+  - "cast-forecast.webp"
+  - "cast-assets.webp"
+  - "cast-flows.webp"
 ---
 
-**Cast** is a personal wealth forecasting and simulation tool built to answer a question that most finance apps avoid: *“Where will my money realistically take me?”*
+**Cast** (short for forecast) is the tool I built to answer one question: where does my money realistically end up?
 
-Most personal finance tools are backward-looking. They show what you spent, what you earned, and maybe a static net-worth snapshot. Cast is explicitly **forward-looking**. It models how wealth evolves over time based on assumptions, decisions, and uncertainty — not just historical data.
+Most finance apps look backwards. They tell you what you spent last month and what you are worth today. Cast looks forwards. You list what you own, say how each piece is expected to grow, and it plots the next twenty years as three lines: best, average and worst case.
 
-The core idea is simple but powerful:
-you define your current wealth structure (cash, investments, real estate, liabilities), then simulate how it evolves month by month under configurable rules — expected returns, savings rate, expenses, inflation, major life events, and risk bands.
+## What it does
 
-From a product standpoint, Cast was built to feel **analytical but not academic**. I wanted something closer to a strategist’s dashboard than a consumer budgeting app. The main visual metaphor is a **wealth trajectory**: a curve over time showing min / expected / max outcomes, so you immediately see both direction and risk, not just a single deterministic number.
+* **Assets with their own assumptions.** Cash, an investment account and a flat don't grow at the same rate, so each one gets its own best, average and worst growth, as a yearly percentage or a fixed monthly amount, with or without compounding.
+* **Money flows.** Salary comes in, part of it moves to the ETF account every month, part goes to rent. Cast models those transfers and draws them as a Sankey diagram, so you can see where the money actually goes.
+* **Time to retire.** Enter your yearly expenses and Cast uses the 4% rule to mark the year each scenario reaches financial independence.
+* **Private by design.** Everything stays in your browser's local storage. No account, no server, nothing to leak.
 
-Technically, the app was designed as a lightweight but solid MVP:
+The numbers in the screenshots are made up.
 
-* **SwiftUI** for fast iteration on clean, data-dense UI
-* **Charts** for wealth evolution, composition breakdowns, and scenario comparison
-* **Firebase** as a pragmatic backend for persistence and future extensibility (scenarios, versions, sync)
+## Why three lines
 
-One deliberate design choice was to avoid over-automation. Cast doesn’t try to “guess” your future. You explicitly control assumptions. This keeps the tool honest: if the forecast looks bad, it’s because the inputs are bad — not because of a black-box algorithm.
+A single projected number is false precision. The gap between the best and the worst line is the useful part: it shows how much of your plan depends on the market being kind. Cast also doesn't guess anything for you. You set every assumption, so if the forecast looks bad, you know exactly which input to question.
 
-From a personal perspective, Cast reflects how I think about money:
-not as something to optimize obsessively day-to-day, but as a **system evolving over decades**. Building it forced me to formalize trade-offs I was already reasoning about mentally — stability vs growth, location choices, lifestyle inflation, and the real cost of optionality.
+## How it's built
 
-Cast is still an MVP, but it already does its job: it turns vague financial intuition into concrete, visual scenarios. And once you see your future wealth plotted clearly, it becomes much harder to lie to yourself.
+Plain JavaScript with no framework, Chart.js for the forecast and the asset split, and Google Charts for the flow diagram. The same code ships as an iOS and Android app through Capacitor. I wrote it in the second half of 2025 for my own planning, and the code is on GitHub.
