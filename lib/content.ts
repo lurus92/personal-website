@@ -128,6 +128,7 @@ export function getProjectMetas() {
     imageAlt: project.data.heroImageAlt ?? null,
     url: project.data.url ?? null,
     urlLabel: project.data.urlLabel ?? null,
-    section: project.data.section ?? 'products'
+    section: project.data.section ?? 'products',
+    video: project.data.heroVideo ?? null
   }));
 }

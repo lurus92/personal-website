@@ -14,6 +14,8 @@ export interface ProjectMeta {
   urlLabel?: string | null;
   /** 'products' (default) or 'tools': personal tools sit below the hackathon strip on /projects */
   section?: string;
+  /** Muted looping clip shown instead of the image on the card (file in public/videos/) */
+  video?: string | null;
 }
 
 // Screenshot when there is one; otherwise the icon on an accent-tinted field.
@@ -26,7 +28,19 @@ const ProjectCard = ({ project, wide = false }: { project: ProjectMeta; wide?: b
     className={`group flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-surface transition-colors hover:border-fg/30 ${wide ? 'md:flex-row-reverse' : ''}`}
   >
     <div className={`relative aspect-[16/10] overflow-hidden border-b border-line bg-[#0b1220] ${wide ? 'md:w-[58%] md:shrink-0 md:border-b-0 md:border-l' : ''}`}>
-      {project.image ? (
+      {project.video ? (
+        <video
+          src={`/videos/${project.video}`}
+          poster={project.image ? `/images/${project.image}` : undefined}
+          aria-label={project.imageAlt ?? `${project.name} product tour`}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      ) : project.image ? (
         <Image
           src={`/images/${project.image}`}
           alt={project.imageAlt ?? `${project.name} screenshot`}

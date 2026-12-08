@@ -3,10 +3,10 @@ slug: "wingman"
 index: 1
 name: "Wingman"
 statusColor: "yellow"
-status: "Built · not yet in the stores"
+status: "iOS app built · Android next"
 tags: ["Dating", "AI", "Mobile"]
 summary: "A dating app with no swiping. An AI assistant gets to know you in conversation, then sends a few curated matches a day, each with the reason it was picked."
-techStack: ["JavaScript + Vite", "Capacitor (iOS, Android)", "Firebase (Auth, Firestore, Storage, Messaging)", "34 Cloud Functions", "OpenAI GPT-4o and GPT-4o mini", "RevenueCat", "AdMob"]
+techStack: ["JavaScript + Vite", "Capacitor (iOS now, Android next)", "Firebase (Auth, Firestore, Storage, Messaging)", "34 Cloud Functions", "OpenAI GPT-4o and GPT-4o mini", "RevenueCat", "AdMob"]
 icon: "wingman-icon.png"
 heroImage: "wingman-cover.webp"
 heroImageAlt: "Wingman on two phones: a profile with matches who are interested, and the AI assistant showing how well it knows the user"
@@ -28,6 +28,6 @@ The limits on matches and messages are deliberate. Scarcity makes people pay att
 
 ## How far it went
 
-This is the most complete app I've built. One JavaScript codebase runs on iOS and Android through Capacitor. Behind it, 34 Cloud Functions handle onboarding, daily matching, introductions and notifications, with OpenAI models for the profile synthesis and compatibility reasoning. Subscriptions run through RevenueCat, there are ads for the free tier, and the interface is localized.
+This is the most complete app I've built. The iOS app is built end to end; Android shares the same JavaScript codebase through Capacitor, but its build still needs work (payments and release setup). Behind it, 34 Cloud Functions handle onboarding, daily matching, introductions and notifications, with OpenAI models for the profile synthesis and compatibility reasoning. Subscriptions run through RevenueCat, there are ads for the free tier, and the interface is localized.
 
-It isn't in the App Store or Google Play yet. The product is done; what's left is store setup and the last round of testing.
+It isn't in the App Store yet. On iOS, what's left is store setup and a last round of testing; Android comes after.

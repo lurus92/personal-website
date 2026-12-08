@@ -66,7 +66,21 @@ const ProjectPage = ({ slug, frontmatter, content }: ProjectPageProps) => {
     }
   >
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-20">
-      {frontmatter.heroImage && (
+      {frontmatter.heroVideo ? (
+        <div className="relative mb-16 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-[#0b1220]">
+          <video
+            src={`/videos/${frontmatter.heroVideo}`}
+            poster={frontmatter.heroImage ? `/images/${frontmatter.heroImage}` : undefined}
+            aria-label={frontmatter.heroImageAlt ?? `${frontmatter.name} product tour`}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            className="absolute inset-0 h-full w-full object-contain"
+          />
+        </div>
+      ) : frontmatter.heroImage && (
         <div className="relative mb-16 aspect-[16/10] overflow-hidden rounded-2xl border border-line bg-[#0b1220]">
           <Image
             src={`/images/${frontmatter.heroImage}`}

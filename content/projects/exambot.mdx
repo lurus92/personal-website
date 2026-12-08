@@ -5,7 +5,7 @@ name: "ExamBot"
 statusColor: "yellow"
 status: "Paused · 2024–25"
 tags: ["EdTech", "AI", "Assessment"]
-summary: "Timed practice exams on any subject in 84 languages, generated and corrected by AI, with feedback that explains each mistake. My first AI product with paying plans."
+summary: "Timed practice exams on any subject in 84 languages, generated and corrected by AI, with feedback that explains each mistake. The successor to BrightLearnAI, and my first AI product with paying plans."
 techStack: ["JavaScript", "Firebase (Auth, Firestore, Hosting)", "Cloud Functions", "OpenAI GPT-3.5 Turbo", "Stripe subscriptions"]
 icon: "exambot-icon.png"
 heroImage: "exambot-cover.webp"
@@ -31,7 +31,14 @@ It works in 84 languages, chosen at the start, because students don't revise in 
 
 Generating and correcting an exam costs real money in API calls, so you register before you generate. Cost also shaped the pricing: a free plan with one exam a week, then Plus, Pro and Ultra subscriptions through Stripe for more exams and corrections.
 
-ExamBot grew out of **BrightLearnAI**, an earlier experiment (2023–24) that generated whole courses with AI. ExamBot narrowed that down to the part with the clearest value for a student: finding out what you don't know yet.
+
+## Where it came from: BrightLearnAI
+
+![BrightLearnAI: the "What will you learn today?" screen over a wall of sample course titles in many languages, and the pricing plans on mobile](/images/brightlearnai.webp)
+
+ExamBot started as part of a bigger product. **BrightLearnAI** (2023–24) generated a whole course on any subject: a lesson schedule, lessons, exercises with corrections, an end-of-course exam, and a study assistant to ask questions while reading, in 84 languages.
+
+BrightLearnAI never left alpha. ExamBot took one piece of it, the exam, and rebuilt it as a product of its own: a smaller promise, focused on finding out what you don't know yet.
 
 ## Why it's paused
 

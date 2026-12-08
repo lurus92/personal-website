@@ -1,0 +1,24 @@
+---
+slug: "brainbattery"
+index: 4
+section: "tools"
+name: "Brain Battery"
+statusColor: "green"
+status: "Open source · macOS"
+url: "https://github.com/lurus92/brainbattery"
+urlLabel: "github.com/lurus92/brainbattery"
+urlCta: "See the code on GitHub"
+tags: ["Productivity", "macOS", "Self-tracking"]
+summary: "A menu bar app that logs how much mental energy I have left, then shows my week as an hourly chart, so I can see when deep work actually happens."
+techStack: ["Swift", "SwiftUI + AppKit (NSStatusItem, NSPopover)", "Local JSON log, no backend"]
+heroImage: "brainbattery-cover.webp"
+heroImageAlt: "Brain Battery's menu bar popover: 64% brain energy, an update slider, and a chart of the last seven days by hour"
+---
+
+**Brain Battery** puts a small brain in the macOS menu bar that fills up or drains like a battery. Click it, move the slider to how sharp you feel right now, press Update.
+
+Every update is logged with its time, and the popover shows the last seven days as an hourly average. After a week or two the pattern is obvious: the hours when hard thinking works, and the ones better kept for email and calls.
+
+## How it's built
+
+A native Swift app: SwiftUI views inside an AppKit status item and popover, no Dock icon and no main window. The log is a plain JSON file in Application Support, readable and easy to export. No account, no sync, no network. I built it in early 2026 and the code is on GitHub.

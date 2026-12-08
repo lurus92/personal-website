@@ -273,7 +273,7 @@ export default function Home({ projects, posts, fir }: HomeProps) {
                         src={`/images/${lead.image}`}
                         alt={lead.imageAlt ?? `${lead.name} screenshot`}
                         fill
-                        className="object-cover object-[0%_60%] transition-transform duration-500 group-hover:scale-[1.02]"
+                        className="object-cover object-left-top transition-transform duration-500 group-hover:scale-[1.02]"
                         sizes="(min-width: 1024px) 520px, 100vw"
                       />
                     </div>
