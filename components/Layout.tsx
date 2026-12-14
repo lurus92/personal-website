@@ -25,17 +25,20 @@ const Layout = ({ children, title, description, header, bleed, ogImage, ogType =
     description ||
     'Luigi Russo builds AI products on ten years of analytics leadership at TikTok, Vodafone and Alshaya. Writing on analytics, AI and building.';
   const image = ogImage ? `${SITE}${ogImage}` : `${SITE}/images/luigi.jpg`;
+  // The static export uses trailing slashes (next.config.mjs), so canonical URLs do too:
+  // /blog -> /blog/, '' -> /. File paths (e.g. .pdf) are left as they are.
+  const canonicalPath = !path ? '/' : path.endsWith('/') || /\.[a-z0-9]+$/i.test(path) ? path : `${path}/`;
 
   return (
     <div className="theme-light min-h-[100dvh] flex flex-col bg-bg text-fg">
       <Head>
         <title>{pageTitle}</title>
         <meta name="description" content={pageDescription} />
-        <link rel="canonical" href={`${SITE}${path}`} />
+        <link rel="canonical" href={`${SITE}${canonicalPath}`} />
         <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={pageDescription} />
         <meta property="og:type" content={ogType} />
-        <meta property="og:url" content={`${SITE}${path}`} />
+        <meta property="og:url" content={`${SITE}${canonicalPath}`} />
         <meta property="og:image" content={image} />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
